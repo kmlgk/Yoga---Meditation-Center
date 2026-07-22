@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=localStorage.getItem('serenity-dir')||'ltr';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir',d);if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found — Serenity Yoga & Meditation Center</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4f6644">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+</head>
+<body data-page="404.html" class="font-sans antialiased">
+<div id="preloader" aria-hidden="true"><div class="preloader-mark" role="status" aria-label="Loading"></div></div>
+<div id="site-header"></div>
+<div id="site-mobile-menu"></div>
+
+<main id="main-content" class="bg-photo-section min-h-screen flex items-center justify-center pt-20 px-5">
+  <img id="notfound-bg" src="" loading="eager" width="1800" height="1200" alt="" aria-hidden="true" class="bg-photo-img">
+  <div class="bg-photo-overlay overlay-radial"></div>
+  <div class="aurora" aria-hidden="true"><span class="a1 animate-floaty"></span><span class="a2 animate-floaty" style="animation-delay:-2s"></span><span class="a3 animate-floaty" style="animation-delay:-4s"></span></div>
+
+  <div class="relative z-10 text-center max-w-xl">
+    <div class="w-28 h-28 mx-auto rounded-full bg-white/15 backdrop-blur border border-white/20 shadow-soft flex items-center justify-center animate-breathe">
+      <i class='bx bxs-yin-yang text-5xl text-white'></i>
+    </div>
+    <h1 class="font-display text-8xl sm:text-9xl mt-6 text-white leading-none">404</h1>
+    <h2 class="font-display text-2xl sm:text-3xl mt-4 text-white">Even the best of us lose our balance sometimes.</h2>
+    <p class="mt-4 text-white/75">The page you're looking for has drifted off the mat. Let's guide you back to stillness.</p>
+
+    <form class="mt-8 relative max-w-sm mx-auto" onsubmit="event.preventDefault(); window.location.href='blog.html';">
+      <input type="search" placeholder="Search classes, articles…" class="w-full rounded-full border border-white/25 bg-white/10 backdrop-blur pl-5 pr-12 rtl:pl-12 rtl:pr-5 py-3.5 text-sm text-white placeholder-white/60 focus-ring">
+      <button type="submit" aria-label="Search" class="absolute right-2 rtl:right-auto rtl:left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-sage-700 flex items-center justify-center"><i class='bx bx-search'></i></button>
+    </form>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="index.html" class="btn bg-white text-sage-800 hover:bg-cream magnetic"><i class='bx bx-home text-lg'></i>&nbsp; Back to Home</a>
+      <a href="contact.html" class="btn border border-white/50 text-white hover:bg-white/10 magnetic">Contact Support</a>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-10 text-sm">
+      <a href="services.html" class="rounded-full border border-white/25 text-white px-4 py-2 hover:bg-white/10 transition-colors">Classes</a>
+      <a href="pricing.html" class="rounded-full border border-white/25 text-white px-4 py-2 hover:bg-white/10 transition-colors">Pricing</a>
+      <a href="blog.html" class="rounded-full border border-white/25 text-white px-4 py-2 hover:bg-white/10 transition-colors">Journal</a>
+      <a href="about.html" class="rounded-full border border-white/25 text-white px-4 py-2 hover:bg-white/10 transition-colors">About</a>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  renderHeader('404.html');
+  renderMobileMenu();
+  renderFooter();
+  document.getElementById('notfound-bg').src = IMG.bg404;
+  refreshScrollEffects();
+</script>
+</body>
+</html>

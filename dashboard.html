@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=localStorage.getItem('serenity-dir')||'ltr';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir',d);if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Dashboard — Serenity Yoga & Meditation Center</title>
+<meta name="description" content="Book classes by style and instructor, review your attendance history and track your membership renewal.">
+<meta name="theme-color" content="#4f6644">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+</head>
+<body data-page="dashboard.html" class="font-sans antialiased bg-sage-50/40 dark:bg-transparent">
+<div id="preloader" aria-hidden="true"><div class="preloader-mark" role="status" aria-label="Loading"></div></div>
+
+<div class="flex min-h-screen">
+  <div id="dash-sidebar-backdrop" class="lg:hidden"></div>
+  <aside id="dash-sidebar-wrap" class="w-72 shrink-0 border-r border-[var(--border)] rtl:border-r-0 rtl:border-l bg-[var(--bg-elevated)] p-6 flex flex-col">
+    <div id="dash-sidebar" class="flex flex-col flex-1"></div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <header id="dash-topbar" class="sticky top-0 z-30 flex items-center gap-4 border-b border-[var(--border)] bg-[var(--bg-elevated)]/90 backdrop-blur px-5 sm:px-8 h-20"></header>
+    <main class="p-5 sm:p-8 max-w-6xl">
+      <div id="panel-overview" class="dash-panel"></div>
+      <div id="panel-book" class="dash-panel hidden"></div>
+      <div id="panel-bookings" class="dash-panel hidden"></div>
+      <div id="panel-attendance" class="dash-panel hidden"></div>
+      <div id="panel-membership" class="dash-panel hidden"></div>
+      <div id="panel-profile" class="dash-panel hidden"></div>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script>
+  if (!localStorage.getItem('serenity-member')) {
+    localStorage.setItem('serenity-member', JSON.stringify({ name: 'Ananya R.', email: 'ananya@serenity-demo.com' }));
+  }
+  initDashboard();
+</script>
+</body>
+</html>

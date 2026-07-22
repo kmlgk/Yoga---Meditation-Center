@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=localStorage.getItem('serenity-dir')||'ltr';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir',d);if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal — Serenity Yoga & Meditation Center</title>
+<meta name="description" content="Reflections on practice, mindfulness and wellness from the Serenity instructor team.">
+<meta name="theme-color" content="#4f6644">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="canonical" href="blog.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://loremflickr.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body data-page="blog.html" class="font-sans antialiased">
+<div id="preloader" aria-hidden="true"><div class="preloader-mark" role="status" aria-label="Loading"></div></div>
+<div id="scroll-progress"></div>
+<div id="site-header"></div>
+<div id="site-mobile-menu"></div>
+<div id="site-breadcrumb"></div>
+
+<main id="main-content">
+  <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8 grid lg:grid-cols-4 gap-12">
+    <div class="lg:col-span-3">
+      <div class="flex flex-wrap items-center gap-3 mb-10" id="filter-bar" data-reveal></div>
+      <div id="blog-grid" class="grid sm:grid-cols-2 gap-6"></div>
+      <nav class="flex items-center justify-center gap-2 mt-14" aria-label="Pagination">
+        <button class="w-10 h-10 rounded-full bg-sage-600 text-white font-semibold">1</button>
+        <button class="w-10 h-10 rounded-full border border-[var(--border)] hover:border-sage-400" disabled>2</button>
+        <button class="w-10 h-10 rounded-full border border-[var(--border)] hover:border-sage-400 flex items-center justify-center" disabled aria-label="Next page"><i class='bx bx-chevron-right rtl:bx-chevron-left'></i></button>
+      </nav>
+    </div>
+    <aside class="space-y-8" data-reveal>
+      <div class="card p-6">
+        <h3 class="font-display text-lg mb-4">Search</h3>
+        <form class="relative" onsubmit="event.preventDefault();">
+          <input type="search" placeholder="Search articles…" class="w-full rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] pl-4 pr-11 rtl:pl-11 rtl:pr-4 py-2.5 text-sm focus-ring">
+          <i class='bx bx-search absolute right-4 rtl:right-auto rtl:left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]'></i>
+        </form>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-display text-lg mb-4">Categories</h3>
+        <ul id="cat-list" class="space-y-2 text-sm"></ul>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-display text-lg mb-4">Recent Posts</h3>
+        <div id="recent-list" class="space-y-4"></div>
+      </div>
+      <div class="card p-6 bg-sage-600 text-white border-none">
+        <h3 class="font-display text-lg mb-2">Weekly Reset</h3>
+        <p class="text-sm text-white/85 mb-4">One mindful read, every Sunday.</p>
+        <form class="flex gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input required type="email" placeholder="you@email.com" class="flex-1 min-w-0 rounded-full px-4 py-2.5 text-sm text-ink focus-ring">
+          <button class="w-10 h-10 shrink-0 rounded-full bg-white text-sage-700 flex items-center justify-center"><i class='bx bx-right-arrow-alt'></i></button>
+        </form>
+      </div>
+    </aside>
+  </section>
+
+  <div data-component="cta"></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  renderHeader('blog.html');
+  renderMobileMenu();
+  renderBreadcrumb('The Journal', [{ label: 'Home', href: 'index.html' }, { label: 'Blog' }]);
+  renderCTA();
+  renderFooter();
+
+  const grid = document.getElementById('blog-grid');
+  function paint(list) { grid.innerHTML = list.map(blogCardHTML).join(''); refreshScrollEffects(); }
+  paint(BLOG_POSTS);
+
+  const cats = ['All', ...new Set(BLOG_POSTS.map((p) => p.category))];
+  document.getElementById('filter-bar').innerHTML = cats.map((c, i) => `
+    <button type="button" data-filter="${c}" class="filter-btn rounded-full px-5 py-2 text-sm font-medium border border-[var(--border)] transition-colors ${i === 0 ? 'bg-sage-600 text-white border-sage-600' : 'hover:border-sage-400'}">${c}</button>`).join('');
+  document.getElementById('filter-bar').addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('bg-sage-600', 'text-white', 'border-sage-600'));
+    btn.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
+    const f = btn.dataset.filter;
+    paint(f === 'All' ? BLOG_POSTS : BLOG_POSTS.filter((p) => p.category === f));
+  });
+
+  document.getElementById('cat-list').innerHTML = cats.slice(1).map((c) => `
+    <li><a href="#" class="flex items-center justify-between text-[var(--text-muted)] hover:text-sage-600 transition-colors"><span>${c}</span><span>${BLOG_POSTS.filter((p) => p.category === c).length}</span></a></li>`).join('');
+
+  document.getElementById('recent-list').innerHTML = BLOG_POSTS.slice(0, 3).map((p) => `
+    <a href="blog-details.html?post=${p.slug}" class="flex items-center gap-3 group">
+      <img src="${IMG[p.img]}" loading="lazy" width="64" height="64" alt="${p.title}" class="lazy-img w-16 h-16 rounded-xl object-cover">
+      <span class="text-sm font-semibold leading-snug group-hover:text-sage-600 transition-colors">${p.title}</span>
+    </a>`).join('');
+  refreshScrollEffects();
+</script>
+</body>
+</html>

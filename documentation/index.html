@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir','ltr');if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — Serenity Template</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../assets/js/config.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+</head>
+<body class="font-sans antialiased">
+<div class="lg:flex">
+  <aside class="lg:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-[var(--border)] p-6 lg:h-screen lg:sticky lg:top-0 lg:overflow-y-auto">
+    <a href="../index.html" class="flex items-center gap-2.5 mb-8">
+      <span class="w-10 h-10 rounded-full bg-sage-600 flex items-center justify-center text-white"><i class='bx bxs-yin-yang text-xl'></i></span>
+      <span class="font-display text-xl">Serenity Docs</span>
+    </a>
+    <nav class="space-y-1 text-sm">
+      <a href="#start" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">Getting Started</a>
+      <a href="#structure" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">File Structure</a>
+      <a href="#data" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">Editing Content (data.js)</a>
+      <a href="#components" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">Shared Components</a>
+      <a href="#theming" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">Colors, Fonts & Theming</a>
+      <a href="#rtl" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">Dark Mode & RTL</a>
+      <a href="#dashboard" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">Member Dashboard</a>
+      <a href="#animations" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">Animation Libraries</a>
+      <a href="#faq" class="block rounded-xl px-3 py-2 hover:bg-sage-50 dark:hover:bg-white/5">FAQ</a>
+    </nav>
+    <button id="doc-theme-toggle" class="btn btn-outline w-full mt-8 text-sm">Toggle Theme</button>
+  </aside>
+
+  <main class="flex-1 max-w-3xl mx-auto px-6 py-16 space-y-16">
+    <header>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay-500">Documentation</p>
+      <h1 class="font-display text-4xl mt-3">Serenity — Yoga & Meditation Center Template</h1>
+      <p class="text-[var(--text-muted)] mt-3">Thank you for choosing Serenity. This guide covers setup, customization and every moving part of the template. No build tools required — everything runs by opening an HTML file in your browser.</p>
+    </header>
+
+    <section id="start">
+      <h2 class="font-display text-2xl mb-4">1. Getting Started</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-[var(--text-muted)]">
+        <li>Unzip the download.</li>
+        <li>Double-click <code>index.html</code> — the whole site works immediately, no server needed.</li>
+        <li>To publish, upload the entire <code>template/</code> folder to any static host (Netlify, Vercel, cPanel, S3, GitHub Pages).</li>
+      </ol>
+    </section>
+
+    <section id="structure">
+      <h2 class="font-display text-2xl mb-4">2. File Structure</h2>
+      <pre class="card p-5 text-xs overflow-x-auto">template/
+├── index.html, home-2.html, about.html, services.html,
+│   service-details.html, blog.html, blog-details.html,
+│   pricing.html, contact.html, login.html, dashboard.html,
+│   404.html, coming-soon.html
+├── assets/css/style.css
+├── assets/js/{config,data,components,main,dashboard}.js
+└── documentation/index.html (this page)</pre>
+    </section>
+
+    <section id="data">
+      <h2 class="font-display text-2xl mb-4">3. Editing Content</h2>
+      <p class="text-[var(--text-muted)]">All text content — classes, instructors, blog posts, pricing plans, testimonials and FAQs — lives in <code>assets/js/data.js</code> as plain JavaScript arrays. Edit an entry once and it updates everywhere it's used (mega menu, service grid, service details page, dashboard booking form, etc).</p>
+      <pre class="card p-5 text-xs overflow-x-auto mt-4">const SERVICES = [
+  { slug: 'hatha-yoga', title: 'Hatha Yoga', icon: 'bx-body',
+    level: 'Beginner', duration: '60 min', excerpt: '…', img: 'yoga1' },
+  // add more classes here
+];</pre>
+      <p class="text-[var(--text-muted)] mt-4">Detail pages read a URL query string to decide what to show, e.g. <code>service-details.html?service=vinyasa-flow</code> or <code>blog-details.html?post=breath-before-body</code> — the slug must match an entry in <code>data.js</code>.</p>
+    </section>
+
+    <section id="components">
+      <h2 class="font-display text-2xl mb-4">4. Shared Components</h2>
+      <p class="text-[var(--text-muted)]">The header, mobile menu, footer, CTA banner and breadcrumb are each rendered from a single function in <code>assets/js/components.js</code> into placeholder elements already present on every page:</p>
+      <pre class="card p-5 text-xs overflow-x-auto mt-4">&lt;div id="site-header"&gt;&lt;/div&gt;
+&lt;div id="site-mobile-menu"&gt;&lt;/div&gt;
+&lt;div id="site-breadcrumb"&gt;&lt;/div&gt;
+&lt;div data-component="cta"&gt;&lt;/div&gt;
+&lt;div id="site-footer"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  renderHeader('index.html'); // pass current filename for active nav state
+  renderMobileMenu();
+  renderCTA();
+  renderFooter();
+&lt;/script&gt;</pre>
+      <p class="text-[var(--text-muted)] mt-4">Edit the markup once inside <code>components.js</code> and every page updates — this is why the template has no duplicated header/footer HTML despite being framework-free.</p>
+    </section>
+
+    <section id="theming">
+      <h2 class="font-display text-2xl mb-4">5. Colors, Fonts & Theming</h2>
+      <p class="text-[var(--text-muted)]">Brand colors and fonts are defined in two places that must be kept in sync:</p>
+      <ul class="list-disc pl-5 space-y-2 text-[var(--text-muted)] mt-2">
+        <li><code>assets/js/config.js</code> — the Tailwind CDN <code>tailwind.config</code> object (sage / clay / gold palette, <code>font-display</code> / <code>font-sans</code>).</li>
+        <li><code>assets/css/style.css</code> — CSS custom properties at <code>:root</code> used for glassmorphism, shadows and dark-mode overrides.</li>
+      </ul>
+    </section>
+
+    <section id="rtl">
+      <h2 class="font-display text-2xl mb-4">6. Dark Mode & RTL</h2>
+      <p class="text-[var(--text-muted)]">Both are toggled from the header icons and persisted to <code>localStorage</code> (<code>serenity-theme</code>, <code>serenity-dir</code>). A tiny inline script in every page's <code>&lt;head&gt;</code> applies the saved preference before first paint to avoid a flash of the wrong theme. RTL uses native <code>dir="rtl"</code> plus Tailwind's <code>rtl:</code> variant and logical utility pairs throughout the markup.</p>
+    </section>
+
+    <section id="dashboard">
+      <h2 class="font-display text-2xl mb-4">7. Member Dashboard</h2>
+      <p class="text-[var(--text-muted)]"><code>dashboard.html</code> is a client-side-only demo of the member area: booking by style/instructor, an attendance heatmap, and membership renewal tracking. Data is seeded into <code>localStorage</code> on first visit (<code>serenity-member</code>, <code>serenity-bookings</code>, <code>serenity-attendance</code>). To wire it to a real backend, replace the <code>seedBookings</code> / <code>seedAttendance</code> / form-submit handlers in <code>assets/js/dashboard.js</code> with API calls.</p>
+    </section>
+
+    <section id="animations">
+      <h2 class="font-display text-2xl mb-4">8. Animation Libraries</h2>
+      <p class="text-[var(--text-muted)]">All loaded via CDN, already wired in <code>main.js</code> and individual page scripts: GSAP + ScrollTrigger, Lenis, Swiper, SplitType, AOS, CountUp.js, GLightbox and Typed.js. Every script checks <code>window.LibraryName</code> before using it, so removing a CDN tag you don't need on a given page won't throw errors.</p>
+    </section>
+
+    <section id="faq">
+      <h2 class="font-display text-2xl mb-4">9. FAQ</h2>
+      <div class="space-y-4 text-[var(--text-muted)]">
+        <p><strong class="text-[var(--text)]">Do I need Node or npm?</strong><br>No. Everything runs from static files opened directly in a browser.</p>
+        <p><strong class="text-[var(--text)]">Why is content rendered by JavaScript instead of plain HTML?</strong><br><code>fetch()</code>-based HTML partials are blocked by the browser when a page is opened from disk (file://). Rendering shared components from a JS string avoids that restriction while still keeping markup in one place.</p>
+        <p><strong class="text-[var(--text)]">Can I add more pages?</strong><br>Copy an existing page closest to what you need, keep the shared <code>&lt;div id="site-header"&gt;</code> etc. placeholders, and update the inline script calls at the bottom.</p>
+      </div>
+    </section>
+
+    <footer class="pt-10 border-t border-[var(--border)] text-sm text-[var(--text-muted)]">
+      Need help? Reach out via the contact form in the template, or check <code>README.md</code> in the project root.
+    </footer>
+  </main>
+</div>
+
+<script>
+  document.getElementById('doc-theme-toggle').addEventListener('click', () => {
+    const r = document.documentElement;
+    const next = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', next);
+    r.classList.toggle('dark', next === 'dark');
+    localStorage.setItem('serenity-theme', next);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=localStorage.getItem('serenity-dir')||'ltr';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir',d);if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Serenity Yoga & Meditation Center</title>
+<meta name="description" content="Get in touch with Serenity Yoga & Meditation Center — visit the studio, call, email, or send a message to book your first free class.">
+<meta name="theme-color" content="#4f6644">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="canonical" href="contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body data-page="contact.html" class="font-sans antialiased">
+<div id="preloader" aria-hidden="true"><div class="preloader-mark" role="status" aria-label="Loading"></div></div>
+<div id="scroll-progress"></div>
+<div id="site-header"></div>
+<div id="site-mobile-menu"></div>
+<div id="site-breadcrumb"></div>
+
+<main id="main-content">
+  <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8">
+    <div class="grid sm:grid-cols-3 gap-6" id="contact-cards"></div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-5 sm:px-8 py-20 grid lg:grid-cols-2 gap-16">
+    <div data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay-500">Send a Message</p>
+      <h2 class="font-display text-4xl mt-4 leading-tight">We'll reply within one business day</h2>
+      <form id="contact-form" class="mt-8 grid sm:grid-cols-2 gap-5" novalidate>
+        <div>
+          <label for="c-name" class="text-sm font-medium">Full Name</label>
+          <input id="c-name" name="name" required class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring">
+          <p class="field-error hidden text-xs text-clay-600 mt-1">Please enter your name.</p>
+        </div>
+        <div>
+          <label for="c-email" class="text-sm font-medium">Email Address</label>
+          <input id="c-email" name="email" type="email" required class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring">
+          <p class="field-error hidden text-xs text-clay-600 mt-1">Please enter a valid email.</p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="c-subject" class="text-sm font-medium">Subject</label>
+          <select id="c-subject" name="subject" class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring">
+            <option>General Inquiry</option><option>Class Booking</option><option>Membership</option><option>Private / Corporate Sessions</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="c-message" class="text-sm font-medium">Message</label>
+          <textarea id="c-message" name="message" required rows="5" class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring"></textarea>
+          <p class="field-error hidden text-xs text-clay-600 mt-1">Please enter a short message.</p>
+        </div>
+        <button type="submit" class="btn btn-primary sm:col-span-2 magnetic">Send Message</button>
+        <p id="form-success" class="hidden sm:col-span-2 text-sm text-sage-600 flex items-center gap-2"><i class='bx bx-check-circle text-lg'></i> Thank you — your message has been sent (demo only).</p>
+      </form>
+    </div>
+
+    <div data-reveal style="transition-delay:120ms">
+      <div class="rounded-[2rem] overflow-hidden aspect-[4/3] border border-[var(--border)]">
+        <iframe title="Serenity studio location map" src="https://www.google.com/maps?q=Portland%20Oregon&output=embed" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="card p-6 mt-6">
+        <h3 class="font-display text-lg mb-4">Studio Hours</h3>
+        <ul class="space-y-2 text-sm">
+          <li class="flex items-center justify-between"><span class="text-[var(--text-muted)]">Monday – Friday</span><span class="font-semibold">6:00 AM – 8:00 PM</span></li>
+          <li class="flex items-center justify-between"><span class="text-[var(--text-muted)]">Saturday</span><span class="font-semibold">7:00 AM – 6:00 PM</span></li>
+          <li class="flex items-center justify-between"><span class="text-[var(--text-muted)]">Sunday</span><span class="font-semibold">8:00 AM – 2:00 PM</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-5 sm:px-8 py-24">
+    <div class="text-center" data-reveal><h2 class="font-display text-4xl sm:text-5xl">Still have questions?</h2></div>
+    <div id="faq-list" class="mt-12"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  renderHeader('contact.html');
+  renderMobileMenu();
+  renderBreadcrumb('Contact Us', [{ label: 'Home', href: 'index.html' }, { label: 'Contact' }]);
+  renderFooter();
+  document.getElementById('faq-list').innerHTML = FAQS.map(faqItemHTML).join('');
+
+  document.getElementById('contact-cards').innerHTML = `
+    <div class="card p-7 text-center" data-reveal><span class="w-14 h-14 mx-auto rounded-2xl bg-sage-100 dark:bg-white/5 text-sage-600 dark:text-sage-300 flex items-center justify-center"><i class='bx bx-map text-2xl'></i></span><h3 class="font-display text-lg mt-5">Visit the Studio</h3><p class="text-sm text-[var(--text-muted)] mt-2">${SITE.address}</p></div>
+    <div class="card p-7 text-center" data-reveal style="transition-delay:60ms"><span class="w-14 h-14 mx-auto rounded-2xl bg-sage-100 dark:bg-white/5 text-sage-600 dark:text-sage-300 flex items-center justify-center"><i class='bx bx-phone text-2xl'></i></span><h3 class="font-display text-lg mt-5">Call Us</h3><p class="text-sm text-[var(--text-muted)] mt-2"><a href="tel:${SITE.phone.replace(/[^+\d]/g, '')}" class="hover:text-sage-600">${SITE.phone}</a></p></div>
+    <div class="card p-7 text-center" data-reveal style="transition-delay:120ms"><span class="w-14 h-14 mx-auto rounded-2xl bg-sage-100 dark:bg-white/5 text-sage-600 dark:text-sage-300 flex items-center justify-center"><i class='bx bx-envelope text-2xl'></i></span><h3 class="font-display text-lg mt-5">Email Us</h3><p class="text-sm text-[var(--text-muted)] mt-2"><a href="mailto:${SITE.email}" class="hover:text-sage-600">${SITE.email}</a></p></div>`;
+
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    let valid = true;
+    ['c-name', 'c-email', 'c-message'].forEach((id) => {
+      const field = document.getElementById(id);
+      const err = field.parentElement.querySelector('.field-error');
+      const ok = field.checkValidity() && field.value.trim().length > 1;
+      err.classList.toggle('hidden', ok);
+      field.classList.toggle('border-clay-500', !ok);
+      if (!ok) valid = false;
+    });
+    if (!valid) return;
+    document.getElementById('form-success').classList.remove('hidden');
+    this.reset();
+  });
+  refreshScrollEffects();
+</script>
+</body>
+</html>

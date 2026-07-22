@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=localStorage.getItem('serenity-dir')||'ltr';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir',d);if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="doc-title">Article — Serenity Yoga & Meditation Center</title>
+<meta name="description" content="A reflection on practice, mindfulness and wellness from the Serenity instructor team.">
+<meta name="theme-color" content="#4f6644">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://loremflickr.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body data-page="blog-details.html" class="font-sans antialiased">
+<div id="preloader" aria-hidden="true"><div class="preloader-mark" role="status" aria-label="Loading"></div></div>
+<div id="scroll-progress"></div>
+<div id="site-header"></div>
+<div id="site-mobile-menu"></div>
+<div id="site-breadcrumb"></div>
+
+<main id="main-content">
+  <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8 grid lg:grid-cols-4 gap-12">
+    <article class="lg:col-span-3">
+      <div class="rounded-[2rem] overflow-hidden aspect-[16/9]" data-reveal>
+        <img id="post-img" src="" loading="eager" width="1000" height="560" alt="" class="lazy-img w-full h-full object-cover">
+      </div>
+      <div class="flex flex-wrap items-center gap-3 mt-6 text-sm text-[var(--text-muted)]" data-reveal>
+        <span id="post-author" class="font-semibold text-[var(--text)]"></span>
+        <span class="opacity-40">·</span><span id="post-date"></span>
+        <span class="opacity-40">·</span><span id="post-readtime"></span>
+        <span id="post-cat" class="ml-auto rtl:ml-0 rtl:mr-auto rounded-full bg-clay-100 dark:bg-clay-500/10 text-clay-600 px-3 py-1 text-xs font-semibold"></span>
+      </div>
+      <h1 id="post-title" class="font-display text-3xl sm:text-4xl mt-4 leading-tight" data-reveal></h1>
+
+      <div class="prose-content mt-8 text-[var(--text-muted)] leading-relaxed space-y-5 max-w-none" data-reveal>
+        <p id="post-lead" class="text-lg"></p>
+        <p>We spend so much of a class chasing the shape of a pose that we forget the shape is only the container — the breath is what's actually being poured. When the inhale leads the movement instead of trailing behind it, the whole practice slows into something closer to meditation than exercise.</p>
+        <blockquote class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-clay-400 pl-6 rtl:pl-0 rtl:pr-6 py-2 font-display text-xl text-[var(--text)]">"The pose ends where the breath runs out — not a second later."</blockquote>
+        <p>Try this the next time you're on the mat: before moving into a posture, take one full breath simply noticing where you already feel tight. Let the exhale, not effort, carry you the last inch into the shape. Notice how much less it costs you.</p>
+        <img src="https://loremflickr.com/1000/600/meditation,breathing,calm?lock=137" loading="lazy" width="1000" height="600" alt="Close-up of a calm breathing exercise" class="lazy-img rounded-3xl w-full">
+        <p>Over weeks, this shift compounds. Students who lead with breath report fewer injuries, steadier balance, and — almost universally — a practice that feels less like performance and more like listening.</p>
+        <h2 class="font-display text-2xl text-[var(--text)] pt-2">A simple place to start</h2>
+        <p>Pick one pose you practice often. For one week, pause before entering it and take three slow breaths. Notice what changes — not in how the pose looks, but in how it feels.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mt-10 pt-8 border-t border-[var(--border)]">
+        <span class="text-sm text-[var(--text-muted)] mr-2 rtl:mr-0 rtl:ml-2">Tags:</span>
+        <a href="blog.html" class="rounded-full border border-[var(--border)] px-3 py-1 text-xs hover:border-sage-400">Breathwork</a>
+        <a href="blog.html" class="rounded-full border border-[var(--border)] px-3 py-1 text-xs hover:border-sage-400">Mindfulness</a>
+        <a href="blog.html" class="rounded-full border border-[var(--border)] px-3 py-1 text-xs hover:border-sage-400">Practice Tips</a>
+      </div>
+
+      <div class="flex items-center gap-4 mt-8 p-6 card">
+        <img id="author-img" src="" loading="lazy" width="64" height="64" alt="" class="lazy-img w-16 h-16 rounded-full object-cover">
+        <div>
+          <p class="font-display text-lg" id="author-name"></p>
+          <p class="text-sm text-[var(--text-muted)] mt-1">Instructor at Serenity, writing on breath, alignment and the quieter parts of practice.</p>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <h3 class="font-display text-2xl mb-6">Comments (3)</h3>
+        <div class="space-y-6" id="comment-list"></div>
+        <form class="mt-8 grid sm:grid-cols-2 gap-4" onsubmit="event.preventDefault(); this.reset(); this.querySelector('[data-ok]').classList.remove('hidden');">
+          <input required placeholder="Your name" class="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring">
+          <input required type="email" placeholder="Your email" class="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring">
+          <textarea required placeholder="Your comment" rows="4" class="sm:col-span-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring"></textarea>
+          <button type="submit" class="btn btn-primary sm:col-span-2 magnetic">Post Comment</button>
+          <p data-ok class="hidden sm:col-span-2 text-xs text-sage-600">Thanks — your comment has been noted (demo only).</p>
+        </form>
+      </div>
+    </article>
+
+    <aside class="space-y-8" data-reveal>
+      <div class="card p-6">
+        <h3 class="font-display text-lg mb-4">Recent Posts</h3>
+        <div id="recent-list" class="space-y-4"></div>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-display text-lg mb-4">Categories</h3>
+        <ul id="cat-list" class="space-y-2 text-sm"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+    <h2 class="font-display text-3xl mb-8" data-reveal>More Like This</h2>
+    <div id="related-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <div data-component="cta"></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const post = findBySlug(BLOG_POSTS, params.get('post'));
+  const author = INSTRUCTORS.find((i) => i.name === post.author) || INSTRUCTORS[0];
+
+  document.title = post.title + ' — Serenity Journal';
+  renderHeader('blog-details.html');
+  renderMobileMenu();
+  renderBreadcrumb('Journal', [{ label: 'Home', href: 'index.html' }, { label: 'Blog', href: 'blog.html' }, { label: post.title }]);
+  renderCTA();
+  renderFooter();
+
+  document.getElementById('post-img').src = IMG[post.img].replace(/\/\d+\/\d+\//, '/1200/675/');
+  document.getElementById('post-img').alt = post.title;
+  document.getElementById('post-title').textContent = post.title;
+  document.getElementById('post-lead').textContent = post.excerpt;
+  document.getElementById('post-author').textContent = post.author;
+  document.getElementById('post-date').textContent = new Date(post.date).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
+  document.getElementById('post-readtime').textContent = post.readTime + ' read';
+  document.getElementById('post-cat').textContent = post.category;
+  document.getElementById('author-img').src = IMG[author.img];
+  document.getElementById('author-img').alt = author.name;
+  document.getElementById('author-name').textContent = author.name;
+
+  const comments = [
+    { name: 'Ruth H.', text: 'This reframed how I think about my whole practice. Trying it tomorrow morning.', img: 'client1' },
+    { name: 'Devon P.', text: 'Loved this — especially the note about breath compounding over weeks.', img: 'client2' },
+    { name: 'Kavi S.', text: 'Simple, practical, and exactly what I needed to read today.', img: 'client4' },
+  ];
+  document.getElementById('comment-list').innerHTML = comments.map((c) => `
+    <div class="flex gap-4">
+      <img src="${IMG[c.img]}" loading="lazy" width="48" height="48" alt="${c.name}" class="lazy-img w-12 h-12 rounded-full object-cover shrink-0">
+      <div><p class="font-semibold text-sm">${c.name}</p><p class="text-sm text-[var(--text-muted)] mt-1">${c.text}</p></div>
+    </div>`).join('');
+
+  document.getElementById('recent-list').innerHTML = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3).map((p) => `
+    <a href="blog-details.html?post=${p.slug}" class="flex items-center gap-3 group">
+      <img src="${IMG[p.img]}" loading="lazy" width="64" height="64" alt="${p.title}" class="lazy-img w-16 h-16 rounded-xl object-cover">
+      <span class="text-sm font-semibold leading-snug group-hover:text-sage-600 transition-colors">${p.title}</span>
+    </a>`).join('');
+
+  const cats = [...new Set(BLOG_POSTS.map((p) => p.category))];
+  document.getElementById('cat-list').innerHTML = cats.map((c) => `
+    <li><a href="blog.html" class="flex items-center justify-between text-[var(--text-muted)] hover:text-sage-600 transition-colors"><span>${c}</span><span>${BLOG_POSTS.filter((p) => p.category === c).length}</span></a></li>`).join('');
+
+  document.getElementById('related-grid').innerHTML = BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 3).map(blogCardHTML).join('')
+    || BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3).map(blogCardHTML).join('');
+  refreshScrollEffects();
+</script>
+</body>
+</html>

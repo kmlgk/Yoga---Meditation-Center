@@ -1,0 +1,43 @@
+SERENITY — YOGA & MEDITATION CENTER HTML TEMPLATE
+Standard Template License
+
+Copyright (c) 2026 Serenity Template
+
+This template and its source files (HTML, CSS and JavaScript authored for
+this project, located outside the third-party CDN libraries referenced
+below) are licensed, not sold. Subject to the terms of the license tier
+you purchased (Regular or Extended, as defined by the marketplace listing
+this item was obtained from):
+
+1. GRANT OF LICENSE
+   You are granted a non-exclusive, non-transferable right to use this
+   template to create a single end product (Regular License) or a single
+   end product for a client / for resale (Extended License), as permitted
+   by your purchase.
+
+2. YOU MAY
+   - Use this template for personal and commercial projects.
+   - Modify, adapt and extend the source code to fit your project.
+   - Use the included demo content structure with your own text and
+     imagery.
+
+3. YOU MAY NOT
+   - Resell, sublicense or redistribute this template "as-is," in whole or
+     in part, as a competing template or template pack.
+   - Claim authorship of the original template design or source code.
+
+4. THIRD-PARTY ASSETS
+   This template loads open-source libraries via CDN, each under its own
+   license: Tailwind CSS, GSAP, Lenis, Swiper, SplitType, AOS, CountUp.js,
+   GLightbox, Typed.js and Boxicons. Review each project's license before
+   redistribution. Placeholder photography is served from picsum.photos
+   for demo purposes only — replace with licensed imagery before
+   production use.
+
+5. WARRANTY
+   This template is provided "AS IS", without warranty of any kind,
+   express or implied. In no event shall the author be liable for any
+   claim, damages or other liability arising from its use.
+
+For a full commercial license grant, refer to the marketplace terms under
+which this item was purchased.

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=localStorage.getItem('serenity-dir')||'ltr';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir',d);if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon — Serenity Yoga & Meditation Center</title>
+<meta name="description" content="Serenity's new studio location is opening soon. Sign up to be notified the moment we open our doors.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4f6644">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://loremflickr.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+</head>
+<body data-page="coming-soon.html" class="font-sans antialiased">
+<div id="preloader" aria-hidden="true"><div class="preloader-mark" role="status" aria-label="Loading"></div></div>
+
+<main class="relative min-h-screen flex items-center justify-center overflow-hidden px-5">
+  <img src="https://loremflickr.com/1800/1200/yoga,studio,sunrise?lock=167" loading="eager" alt="New Serenity studio location under soft morning light" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80"></div>
+  <div class="absolute inset-0 gradient-anim opacity-30 mix-blend-overlay"></div>
+
+  <div class="relative z-10 max-w-2xl mx-auto text-center text-white py-20">
+    <a href="index.html" class="inline-flex items-center gap-2.5 mb-10">
+      <span class="w-11 h-11 rounded-full bg-white/15 backdrop-blur flex items-center justify-center"><i class='bx bxs-yin-yang text-xl'></i></span>
+      <span class="font-display text-xl">Serenity</span>
+    </a>
+    <p class="uppercase tracking-[0.35em] text-xs sm:text-sm text-white/75" data-reveal>Opening Soon</p>
+    <h1 class="font-display text-4xl sm:text-6xl leading-tight mt-5" data-reveal style="transition-delay:80ms">A brand-new Serenity studio is almost ready.</h1>
+    <p class="mt-5 text-white/80 max-w-lg mx-auto" data-reveal style="transition-delay:160ms">We're finishing the final touches on our second location. Leave your email and be first to book when the doors open.</p>
+
+    <div class="flex items-center justify-center gap-4 sm:gap-6 mt-10" id="countdown" data-reveal style="transition-delay:240ms"></div>
+
+    <form id="notify-form" class="mt-10 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-reveal style="transition-delay:320ms">
+      <label for="notify-email" class="sr-only">Email address</label>
+      <input id="notify-email" required type="email" placeholder="you@email.com" class="flex-1 min-w-0 rounded-full border border-white/25 bg-white/10 backdrop-blur px-5 py-3.5 text-sm text-white placeholder-white/60 focus-ring">
+      <button type="submit" class="btn bg-white text-sage-800 hover:bg-cream magnetic">Notify Me</button>
+    </form>
+    <p id="notify-success" class="hidden mt-4 text-sm text-white/90"><i class='bx bx-check-circle'></i> Thanks — we'll email you the moment we open.</p>
+
+    <div class="flex items-center justify-center gap-3 mt-10">
+      <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center hover:bg-white/15 transition-colors"><i class='bx bxl-instagram'></i></a>
+      <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center hover:bg-white/15 transition-colors"><i class='bx bxl-facebook'></i></a>
+      <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center hover:bg-white/15 transition-colors"><i class='bx bxl-youtube'></i></a>
+    </div>
+    <a href="index.html" class="inline-block mt-8 text-xs text-white/70 hover:text-white underline">← Back to main site</a>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const target = new Date(); target.setDate(target.getDate() + 18);
+  const units = [['days', 'Days'], ['hours', 'Hours'], ['minutes', 'Minutes'], ['seconds', 'Seconds']];
+  function paintCountdown() {
+    const diff = Math.max(0, target - new Date());
+    const vals = {
+      days: Math.floor(diff / 86400000),
+      hours: Math.floor((diff / 3600000) % 24),
+      minutes: Math.floor((diff / 60000) % 60),
+      seconds: Math.floor((diff / 1000) % 60),
+    };
+    document.getElementById('countdown').innerHTML = units.map(([key, label]) => `
+      <div class="w-16 sm:w-20"><span class="font-display text-3xl sm:text-4xl block">${String(vals[key]).padStart(2, '0')}</span><span class="text-[10px] sm:text-xs uppercase tracking-widest text-white/70">${label}</span></div>`).join('<span class="font-display text-2xl text-white/40">:</span>');
+  }
+  paintCountdown();
+  setInterval(paintCountdown, 1000);
+
+  document.getElementById('notify-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.classList.add('hidden');
+    document.getElementById('notify-success').classList.remove('hidden');
+  });
+  refreshScrollEffects();
+</script>
+</body>
+</html>

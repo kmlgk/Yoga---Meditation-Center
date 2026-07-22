@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=localStorage.getItem('serenity-dir')||'ltr';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir',d);if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Login — Serenity Yoga & Meditation Center</title>
+<meta name="description" content="Login to your Serenity member dashboard to book classes, track attendance and manage your membership.">
+<meta name="theme-color" content="#4f6644">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://loremflickr.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+</head>
+<body data-page="login.html" class="font-sans antialiased">
+<div id="preloader" aria-hidden="true"><div class="preloader-mark" role="status" aria-label="Loading"></div></div>
+<div id="site-header"></div>
+<div id="site-mobile-menu"></div>
+
+<main id="main-content" class="min-h-screen grid lg:grid-cols-2 pt-20">
+  <div class="relative hidden lg:block">
+    <img src="https://loremflickr.com/1000/1400/meditation,sunrise,peace?lock=102" loading="lazy" width="1000" height="1400" alt="Instructor in quiet meditation pose at sunrise" class="lazy-img absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-sage-900/70 via-sage-900/10 to-transparent"></div>
+    <div class="absolute bottom-10 left-10 right-10 text-white">
+      <p class="font-display text-3xl leading-snug">"Your practice, tracked gently — never gamified, never guilt-tripped."</p>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-center px-5 sm:px-8 py-16">
+    <div class="w-full max-w-md">
+      <a href="index.html" class="flex items-center gap-2.5 mb-10 justify-center lg:justify-start">
+        <span class="w-10 h-10 rounded-full bg-sage-600 flex items-center justify-center text-white"><i class='bx bxs-yin-yang text-xl'></i></span>
+        <span class="font-display text-xl">Serenity</span>
+      </a>
+
+      <div class="flex rounded-full border border-[var(--border)] p-1 mb-8" role="tablist">
+        <button id="tab-login" role="tab" aria-selected="true" class="auth-tab flex-1 rounded-full py-2.5 text-sm font-semibold bg-sage-600 text-white transition-colors">Login</button>
+        <button id="tab-register" role="tab" aria-selected="false" class="auth-tab flex-1 rounded-full py-2.5 text-sm font-semibold transition-colors">Register</button>
+      </div>
+
+      <form id="login-form">
+        <h1 class="font-display text-2xl">Welcome back</h1>
+        <p class="text-sm text-[var(--text-muted)] mt-1">Login to book classes and track your practice.</p>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label for="l-email" class="text-sm font-medium">Email Address</label>
+            <input id="l-email" type="email" required value="ananya@serenity-demo.com" class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring">
+          </div>
+          <div>
+            <label for="l-password" class="text-sm font-medium">Password</label>
+            <input id="l-password" type="password" required value="serenity-demo" class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring">
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <label class="flex items-center gap-2"><input type="checkbox" class="rounded accent-sage-600"> Remember me</label>
+            <a href="#" class="text-sage-700 dark:text-sage-300 font-medium">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary w-full magnetic">Login to Dashboard</button>
+          <p class="text-xs text-center text-[var(--text-muted)]">Demo credentials are pre-filled — just click login.</p>
+        </div>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <h1 class="font-display text-2xl">Create your account</h1>
+        <p class="text-sm text-[var(--text-muted)] mt-1">Join Serenity and book your first free class.</p>
+        <div class="mt-6 space-y-4">
+          <div><label class="text-sm font-medium" for="r-name">Full Name</label><input id="r-name" required class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring"></div>
+          <div><label class="text-sm font-medium" for="r-email">Email Address</label><input id="r-email" type="email" required class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring"></div>
+          <div><label class="text-sm font-medium" for="r-password">Password</label><input id="r-password" type="password" required class="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm focus-ring"></div>
+          <button type="submit" class="btn btn-primary w-full magnetic">Create Account</button>
+        </div>
+      </form>
+
+      <div class="flex items-center gap-3 my-7"><span class="h-px flex-1 bg-[var(--border)]"></span><span class="text-xs text-[var(--text-muted)]">or continue with</span><span class="h-px flex-1 bg-[var(--border)]"></span></div>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" class="btn btn-outline"><i class='bx bxl-google text-lg'></i>&nbsp; Google</button>
+        <button type="button" class="btn btn-outline"><i class='bx bxl-apple text-lg'></i>&nbsp; Apple</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  renderHeader('login.html');
+  renderMobileMenu();
+
+  const tabLogin = document.getElementById('tab-login');
+  const tabRegister = document.getElementById('tab-register');
+  function setTab(active) {
+    const isLogin = active === 'login';
+    tabLogin.classList.toggle('bg-sage-600', isLogin); tabLogin.classList.toggle('text-white', isLogin);
+    tabRegister.classList.toggle('bg-sage-600', !isLogin); tabRegister.classList.toggle('text-white', !isLogin);
+    tabLogin.setAttribute('aria-selected', isLogin); tabRegister.setAttribute('aria-selected', !isLogin);
+    document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+    document.getElementById('register-form').classList.toggle('hidden', isLogin);
+  }
+  tabLogin.addEventListener('click', () => setTab('login'));
+  tabRegister.addEventListener('click', () => setTab('register'));
+
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    localStorage.setItem('serenity-member', JSON.stringify({ name: 'Ananya R.', email: document.getElementById('l-email').value }));
+    window.location.href = 'dashboard.html';
+  });
+  document.getElementById('register-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    localStorage.setItem('serenity-member', JSON.stringify({ name: document.getElementById('r-name').value || 'New Member', email: document.getElementById('r-email').value }));
+    window.location.href = 'dashboard.html';
+  });
+</script>
+</body>
+</html>

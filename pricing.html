@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('serenity-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=localStorage.getItem('serenity-dir')||'ltr';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('dir',d);if(t==='dark')r.classList.add('dark');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership & Pricing — Serenity Yoga & Meditation Center</title>
+<meta name="description" content="Simple, transparent membership plans: drop-in classes, monthly unlimited, and annual devotion — compare features and find your fit.">
+<meta name="theme-color" content="#4f6644">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="canonical" href="pricing.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body data-page="pricing.html" class="font-sans antialiased">
+<div id="preloader" aria-hidden="true"><div class="preloader-mark" role="status" aria-label="Loading"></div></div>
+<div id="scroll-progress"></div>
+<div id="site-header"></div>
+<div id="site-mobile-menu"></div>
+<div id="site-breadcrumb"></div>
+
+<main id="main-content">
+  <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8">
+    <div class="flex items-center justify-center gap-4" data-reveal>
+      <span class="text-sm font-medium billing-label" data-billing="monthly">Monthly</span>
+      <button id="billing-toggle" type="button" role="switch" aria-checked="false" class="w-14 h-8 rounded-full bg-sage-200 dark:bg-white/10 relative transition-colors focus-ring" aria-label="Toggle annual billing">
+        <span id="billing-knob" class="absolute top-1 left-1 rtl:left-auto rtl:right-1 w-6 h-6 rounded-full bg-white shadow transition-transform"></span>
+      </button>
+      <span class="text-sm font-medium billing-label" data-billing="annual">Annual <span class="text-clay-500 font-semibold">(save 20%)</span></span>
+    </div>
+
+    <div id="pricing-grid" class="grid md:grid-cols-3 gap-6 mt-14"></div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 py-24">
+    <div class="text-center max-w-2xl mx-auto" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay-500">Compare</p>
+      <h2 class="font-display text-4xl sm:text-5xl mt-4">Every plan, side by side</h2>
+    </div>
+    <div class="overflow-x-auto mt-14 rounded-3xl border border-[var(--border)]" data-reveal>
+      <table class="w-full text-sm min-w-[640px]">
+        <thead class="bg-sage-100/70 dark:bg-white/5"><tr>
+          <th class="text-left rtl:text-right px-5 py-4 font-display font-normal">Feature</th>
+          <th class="px-5 py-4 font-display font-normal">Drop-In</th><th class="px-5 py-4 font-display font-normal">Unlimited</th><th class="px-5 py-4 font-display font-normal">Annual</th>
+        </tr></thead>
+        <tbody class="divide-y divide-[var(--border)]" id="compare-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-5 sm:px-8 py-24">
+    <div class="text-center" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay-500">Questions</p>
+      <h2 class="font-display text-4xl sm:text-5xl mt-4">Membership FAQs</h2>
+    </div>
+    <div id="faq-list" class="mt-12"></div>
+  </section>
+
+  <div data-component="cta"></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  renderHeader('pricing.html');
+  renderMobileMenu();
+  renderBreadcrumb('Membership & Pricing', [{ label: 'Home', href: 'index.html' }, { label: 'Pricing' }]);
+  renderCTA();
+  renderFooter();
+  document.getElementById('faq-list').innerHTML = FAQS.map(faqItemHTML).join('');
+
+  let annual = false;
+  function planPrice(plan) {
+    if (plan.period === 'class') return { price: plan.price, period: plan.period };
+    return annual ? { price: Math.round(plan.price * 0.8), period: 'month, billed yearly' } : { price: plan.price, period: plan.period.replace(', billed yearly', '') };
+  }
+  function paintPricing() {
+    document.getElementById('pricing-grid').innerHTML = PRICING_PLANS.map((plan) => {
+      const p = planPrice(plan);
+      return `
+      <div class="card p-8 relative ${plan.popular ? 'border-sage-400 ring-2 ring-sage-300/50 lg:-translate-y-3' : ''}" data-reveal>
+        ${plan.popular ? '<span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-clay-500 text-white text-xs font-semibold px-4 py-1 whitespace-nowrap">Most Popular</span>' : ''}
+        <h3 class="font-display text-xl text-center">${plan.name}</h3>
+        <p class="text-center mt-4"><span class="font-display text-5xl">$${p.price}</span><span class="text-sm text-[var(--text-muted)]">/${p.period}</span></p>
+        <ul class="mt-8 space-y-3 text-sm">
+          ${plan.features.map((f) => `<li class="flex items-start gap-2"><i class='bx bx-check text-sage-600 dark:text-sage-300 mt-0.5'></i><span>${f}</span></li>`).join('')}
+        </ul>
+        <a href="login.html" class="btn ${plan.popular ? 'btn-primary' : 'btn-outline'} w-full mt-8 magnetic">Get Started</a>
+      </div>`;
+    }).join('');
+    refreshScrollEffects();
+  }
+  paintPricing();
+  document.getElementById('billing-toggle').addEventListener('click', function () {
+    annual = !annual;
+    this.setAttribute('aria-checked', String(annual));
+    document.getElementById('billing-knob').style.transform = annual ? 'translateX(24px)' : 'translateX(0)';
+    document.querySelectorAll('.billing-label').forEach((l) => l.classList.toggle('text-sage-600', l.dataset.billing === (annual ? 'annual' : 'monthly')));
+    paintPricing();
+  });
+
+  const rows = [
+    ['Studio class access', 'Single class', 'Unlimited', 'Unlimited'],
+    ['Guest passes', '—', '1 / month', '1 / month'],
+    ['Retreat credits', '—', '—', '2 / year'],
+    ['Priority booking', '—', '—', '✓'],
+    ['Workshop access', '—', 'Free', 'Free'],
+    ['1:1 practice consult', '—', '—', '✓'],
+  ];
+  document.getElementById('compare-body').innerHTML = rows.map(([f, a, b, c]) => `
+    <tr class="hover:bg-sage-50/60 dark:hover:bg-white/[0.03] transition-colors">
+      <td class="px-5 py-4 font-semibold">${f}</td>
+      <td class="px-5 py-4 text-center text-[var(--text-muted)]">${a}</td>
+      <td class="px-5 py-4 text-center text-[var(--text-muted)]">${b}</td>
+      <td class="px-5 py-4 text-center text-[var(--text-muted)]">${c}</td>
+    </tr>`).join('');
+  refreshScrollEffects();
+</script>
+</body>
+</html>
